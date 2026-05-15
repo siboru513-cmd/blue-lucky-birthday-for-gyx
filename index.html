@@ -2,20 +2,21 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>蓝色幸运信</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="star-field" aria-hidden="true"></div>
 
+  <!-- 密码进入页 -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-card fade-in">
       <p class="tiny-label">Blue Lucky Letter</p>
       <h1>蓝色幸运信</h1>
       <p class="lock-tip">输入那个特别的日子，打开祝福</p>
       <form id="passwordForm" class="password-form">
-        <input id="passwordInput" type="password" inputmode="numeric" autocomplete="off" placeholder="请输入密码">
+        <input id="passwordInput" type="text" inputmode="numeric" autocomplete="off" placeholder="请输入密码">
         <button type="submit">打开</button>
       </form>
       <p id="passwordMessage" class="password-message" role="status"></p>
@@ -26,13 +27,16 @@
     <button id="musicToggle" class="music-toggle" type="button" aria-label="播放音乐">♪</button>
     <audio id="bgm" src="music/bgm.mp3" preload="none" loop></audio>
 
+    <!-- 开场页 -->
     <section id="opening" class="page opening">
       <div class="cloud cloud-one"></div>
       <div class="cloud cloud-two"></div>
+      <div class="cloud cloud-three"></div>
       <div class="content fade-up">
         <p class="tiny-label">A letter for your birthday</p>
         <h2>蓝色幸运信</h2>
         <p class="poem">
+          郭颐璇，生日快乐。<br>
           今天，是属于你的日子。<br>
           愿蓝色的幸运，<br>
           悄悄奔向你。
@@ -41,60 +45,77 @@
       </div>
     </section>
 
-    <section id="bailu" class="page person-page bailu-page" data-bg="images/bailu.jpg">
-      <img class="soft-photo" src="images/bailu.jpg" alt="">
-      <div class="petals" aria-hidden="true"><span></span><span></span><span></span></div>
-      <div class="content glass-panel fade-up">
-        <p class="tiny-label">淡蓝幸运感</p>
-        <h2>给明亮的你</h2>
-        <p class="poem">
-          愿你像你喜欢的她一样，<br>
-          明亮、自信、坚定，<br>
-          永远有属于自己的高光时刻。
-        </p>
-        <button class="ghost-btn" data-next="#wangsulong">下一页</button>
+    <!-- 白鹿页面 -->
+    <section id="bailu" class="page person-page bailu-page">
+      <div class="bailu-inner fade-up">
+        <div class="bailu-text-card">
+          <p class="tiny-label">淡蓝幸运感</p>
+          <h2>给明亮的你</h2>
+          <p>
+            小璇，<br>
+            愿你像你喜欢的她一样，<br>
+            明亮、自信、坚定，<br>
+            永远有属于自己的高光时刻。
+          </p>
+          <button class="ghost-btn" data-next="#wangsulong">下一页</button>
+        </div>
+        <div class="bailu-photo-card">
+          <img src="images/bailu-collage.jpg" alt="白鹿拼贴照片" class="lightbox-target">
+        </div>
       </div>
     </section>
 
-    <section id="wangsulong" class="page person-page wangsulong-page" data-bg="images/wangsulong.jpg">
-      <img class="soft-photo" src="images/wangsulong.jpg" alt="">
-      <div class="music-doodles" aria-hidden="true"><span>♪</span><span>♫</span><span>♬</span></div>
-      <div class="content glass-panel fade-up">
-        <p class="tiny-label">粉蓝晚风感</p>
-        <h2>给喜欢听歌的你</h2>
-        <p class="poem">
-          愿你的新一岁，<br>
-          像一首温柔的歌，<br>
-          有晚风，有星光，<br>
-          也有刚刚好的快乐。
-        </p>
-        <button class="ghost-btn" data-next="#yanrenzhong">继续听风</button>
+    <!-- 汪苏泷页面 -->
+    <section id="wangsulong" class="page person-page wangsulong-page">
+      <div class="wangsulong-inner fade-up">
+        <div class="wangsulong-text-card">
+          <p class="tiny-label">粉蓝晚风感</p>
+          <h2>给喜欢听歌的你</h2>
+          <p>
+            愿你的新一岁，<br>
+            像一首温柔的歌，<br>
+            有晚风，有星光，<br>
+            也有刚刚好的快乐。
+          </p>
+          <button class="ghost-btn" data-next="#yanrenzhong">继续听风</button>
+        </div>
+        <div class="wangsulong-photo-card">
+          <img src="images/wangsulong.jpg" alt="汪苏泷" class="lightbox-target">
+        </div>
       </div>
     </section>
 
-    <section id="yanrenzhong" class="page person-page yanrenzhong-page" data-bg="images/yanrenzhong.jpg">
-      <img class="soft-photo" src="images/yanrenzhong.jpg" alt="">
-      <div class="moon" aria-hidden="true"></div>
-      <div class="shooting-star" aria-hidden="true"></div>
-      <div class="content glass-panel night-panel fade-up">
-        <p class="tiny-label">紫蓝夜空感</p>
-        <h2>给温柔的你</h2>
-        <p class="poem">
-          愿你所有没说出口的委屈，<br>
-          都有人懂。<br>
-          愿你慢慢走来的每一天，<br>
-          都值得。
-        </p>
-        <button class="ghost-btn" data-next="#ceremony">点亮生日</button>
+    <!-- 颜人中页面 -->
+    <section id="yanrenzhong" class="page person-page yanrenzhong-page">
+      <div class="yanrenzhong-inner fade-up">
+        <div class="yanrenzhong-text-card">
+          <p class="tiny-label">紫蓝夜空感</p>
+          <h2>给温柔的你</h2>
+          <p>
+            愿你所有没说出口的委屈，<br>
+            都有人懂。<br>
+            愿你慢慢走来的每一天，<br>
+            都值得。
+          </p>
+          <button class="ghost-btn" data-next="#ceremony">点亮生日</button>
+        </div>
+        <div class="yanrenzhong-photo-card">
+          <img src="images/yanrenzhong.jpg" alt="颜人中" class="lightbox-target">
+        </div>
       </div>
     </section>
 
+    <!-- 生日仪式页 -->
     <section id="ceremony" class="page ceremony-page">
       <div class="cake" aria-hidden="true">
         <div class="flame"></div>
         <div class="candle"></div>
         <div class="cake-top"></div>
         <div class="cake-body"></div>
+      </div>
+      <div class="ceremony-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="content fade-up">
         <p class="tiny-label">Birthday wish</p>
@@ -107,23 +128,25 @@
       </div>
     </section>
 
+    <!-- 回忆碎片页：网格卡片 -->
     <section id="memories" class="page memories-page">
-      <div class="content wide-content fade-up">
+      <div class="content memories-content fade-up">
         <p class="tiny-label">Memory pieces</p>
         <h2>有些瞬间，我还记得</h2>
-        <div class="memory-list">
-          <button class="memory-card" type="button">你曾经出现在我的青春里，这件事本身就很珍贵。</button>
-          <button class="memory-card" type="button">有些日子已经过去，但它们确实照亮过我。</button>
-          <button class="memory-card" type="button">后来我明白，真诚喜欢过的人，也值得被真诚祝福。</button>
-          <button class="memory-card" type="button">今天不谈遗憾，只谈祝福。</button>
-          <button class="memory-card" type="button">愿你以后走的每一步，都离快乐更近一点。</button>
+        <div class="memory-grid">
+          <div class="memory-card">你曾经出现在我的青春里，这件事本身就很珍贵。</div>
+          <div class="memory-card">有些日子已经过去，但它们确实照亮过我。</div>
+          <div class="memory-card">后来我明白，真诚喜欢过的人，也值得被真诚祝福。</div>
+          <div class="memory-card">今天不谈遗憾，只谈祝福。</div>
+          <div class="memory-card">愿你以后走的每一步，都离快乐更近一点。</div>
         </div>
         <button class="primary-btn" data-next="#handwrite">看一页心意</button>
       </div>
     </section>
 
+    <!-- 手写祝福页 -->
     <section id="handwrite" class="page handwrite-page">
-      <div class="content wide-content fade-up">
+      <div class="content handwrite-content fade-up">
         <p class="tiny-label">Handwritten wish</p>
         <h2>这一页，是我亲手写给你的。</h2>
         <p class="poem">
@@ -132,15 +155,20 @@
         </p>
         <button id="openHandwrite" class="primary-btn" type="button">打开手写祝福</button>
         <div id="handwriteGallery" class="handwrite-gallery" aria-live="polite">
-          <img src="images/handwrite-1.jpg" alt="手写祝福第1页">
-          <img src="images/handwrite-2.jpg" alt="手写祝福第2页">
-          <img src="images/handwrite-3.jpg" alt="手写祝福第3页">
+          <img src="images/handwrite-1.jpg" alt="手写祝福第1页" class="lightbox-target">
+          <img src="images/handwrite-2.jpg" alt="手写祝福第2页" class="lightbox-target">
+          <img src="images/handwrite-3.jpg" alt="手写祝福第3页" class="lightbox-target">
         </div>
         <button class="ghost-btn after-gallery" data-next="#ending">去最后一页</button>
       </div>
     </section>
 
+    <!-- 结尾页 -->
     <section id="ending" class="page ending-page">
+      <div class="ending-particles" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span>
+      </div>
       <div class="content letter-card fade-up">
         <p class="poem">
           生日快乐。<br>
@@ -154,6 +182,16 @@
       </div>
     </section>
   </main>
+
+  <!-- 图片查看器 Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="图片查看器">
+    <div class="lightbox-overlay"></div>
+    <div class="lightbox-content">
+      <img id="lightboxImage" class="lightbox-image" src="" alt="">
+    </div>
+    <button id="lightboxFullscreen" class="lightbox-btn lightbox-fullscreen" type="button" aria-label="全屏查看">⛶</button>
+    <button id="lightboxClose" class="lightbox-btn lightbox-close" type="button" aria-label="关闭图片查看器">&times;</button>
+  </div>
 
   <script src="script.js"></script>
 </body>
