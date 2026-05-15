@@ -56,7 +56,7 @@ const observer = "IntersectionObserver" in window
           entry.target.classList.add("is-visible");
         }
       });
-    }, { threshold: 0.22 })
+    }, { threshold: 0.15 })
   : null;
 
 document.querySelectorAll(".fade-up").forEach((item) => {
@@ -109,11 +109,78 @@ openHandwrite.addEventListener("click", () => {
     : "打开手写祝福";
 });
 
-document.querySelectorAll(".memory-card").forEach((card) => {
-  card.addEventListener("click", () => {
-    card.classList.toggle("is-open");
+window.addEventListener("scroll", revealVisibleBlocks, { passive: true });
+window.addEventListener("load", revealVisibleBlocks);
+
+/* ===== 图片查看器 Lightbox ===== */
+const lightbox = document.querySelector("#lightbox");
+const lightboxImage = document.querySelector("#lightboxImage");
+const lightboxClose = document.querySelector("#lightboxClose");
+const lightboxFullscreen = document.querySelector("#lightboxFullscreen");
+
+function openLightbox(src, alt) {
+  lightboxImage.src = src;
+  lightboxImage.alt = alt || "";
+  lightbox.classList.add("is-active");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("is-active");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  exitLightboxFullscreen();
+  lightboxImage.src = "";
+}
+
+function toggleLightboxFullscreen() {
+  if (!document.fullscreenElement) {
+    lightbox.requestFullscreen().then(() => {
+      lightboxFullscreen.classList.add("is-fullscreen");
+      lightboxFullscreen.setAttribute("aria-label", "退出全屏");
+    }).catch(() => {});
+  } else {
+    document.exitFullscreen().then(() => {
+      lightboxFullscreen.classList.remove("is-fullscreen");
+      lightboxFullscreen.setAttribute("aria-label", "全屏查看");
+    }).catch(() => {});
+  }
+}
+
+function exitLightboxFullscreen() {
+  if (document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+  lightboxFullscreen.classList.remove("is-fullscreen");
+  lightboxFullscreen.setAttribute("aria-label", "全屏查看");
+}
+
+document.querySelectorAll(".lightbox-target").forEach((img) => {
+  img.addEventListener("click", () => {
+    openLightbox(img.src, img.alt);
   });
 });
 
-window.addEventListener("scroll", revealVisibleBlocks, { passive: true });
-window.addEventListener("load", revealVisibleBlocks);
+lightboxClose.addEventListener("click", closeLightbox);
+lightboxFullscreen.addEventListener("click", toggleLightboxFullscreen);
+
+lightboxImage.addEventListener("click", (e) => {
+  e.stopPropagation();
+  closeLightbox();
+});
+
+lightbox.querySelector(".lightbox-overlay").addEventListener("click", closeLightbox);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && lightbox.classList.contains("is-active")) {
+    closeLightbox();
+  }
+});
+
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) {
+    lightboxFullscreen.classList.remove("is-fullscreen");
+    lightboxFullscreen.setAttribute("aria-label", "全屏查看");
+  }
+});
