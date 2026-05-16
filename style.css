@@ -42,7 +42,7 @@ button {
   display: none;
 }
 
-/* ===== 鏄熷厜鑳屾櫙 ===== */
+/* ===== 星光背景 ===== */
 .star-field,
 .star-field::before,
 .star-field::after {
@@ -71,7 +71,7 @@ button {
   opacity: 0.2;
 }
 
-/* ===== 瀵嗙爜杩涘叆椤?===== */
+/* ===== 密码进入页 ===== */
 .lock-screen {
   min-height: 100vh;
   display: grid;
@@ -182,7 +182,7 @@ h2 {
   font-size: 15px;
 }
 
-/* ===== 涓诲唴瀹瑰尯 ===== */
+/* ===== 主内容区 ===== */
 .site {
   position: relative;
   z-index: 1;
@@ -213,7 +213,7 @@ h2 {
   line-height: 2;
 }
 
-/* ===== 寮€鍦洪〉 ===== */
+/* ===== 开场页 ===== */
 .opening {
   background:
     radial-gradient(circle at 30% 14%, rgba(255,255,255,0.95), transparent 30%),
@@ -410,7 +410,7 @@ h2 {
   object-fit: cover;
   box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4);
 }
-/* ===== 閫氱敤姣涚幓鐠冮潰鏉?===== */
+/* ===== 通用毛玻璃面板 ===== */
 .glass-panel {
   padding: 40px 36px;
   border: 1px solid rgba(255,255,255,0.6);
@@ -435,7 +435,7 @@ h2 {
   box-shadow: 0 16px 36px rgba(51, 94, 145, 0.2);
 }
 
-/* ===== 鐢熸棩浠紡椤?===== */
+/* ===== 生日仪式页 ===== */
 .ceremony-page {
   background:
     radial-gradient(circle at 50% 20%, rgba(255,230,161,0.3), transparent 26%),
@@ -522,7 +522,7 @@ h2 {
 .ceremony-particles span:nth-child(9) { top: 40%; left: 30%; animation-delay: 1.8s; }
 .ceremony-particles span:nth-child(10) { top: 55%; right: 30%; animation-delay: 2.8s; }
 
-/* ===== 鍥炲繂纰庣墖椤碉細缃戞牸甯冨眬 ===== */
+/* ===== 回忆碎片页：网格布局 ===== */
 .memories-page {
   background:
     radial-gradient(circle at 10% 18%, rgba(255,255,255,0.72), transparent 28%),
@@ -566,7 +566,7 @@ h2 {
   grid-column: span 1;
 }
 
-/* ===== 鎵嬪啓绁濈椤?===== */
+/* ===== 手写祝福页 ===== */
 .handwrite-page {
   align-items: center;
   background:
@@ -628,7 +628,7 @@ h2 {
   display: inline-block;
 }
 
-/* ===== 缁撳熬椤?===== */
+/* ===== 结尾页 ===== */
 .ending-page {
   background:
     radial-gradient(circle at 22% 18%, rgba(255,230,161,0.32), transparent 26%),
@@ -676,7 +676,7 @@ h2 {
   line-height: 1.8;
 }
 
-/* ===== 闊充箰鎸夐挳 ===== */
+/* ===== 音乐按钮 ===== */
 .music-toggle {
   position: fixed;
   right: 36px;
@@ -703,7 +703,7 @@ h2 {
   background: linear-gradient(135deg, #6bbdff, #d874ba);
 }
 
-/* ===== 鍔ㄧ敾 ===== */
+/* ===== 动画 ===== */
 .fade-in {
   animation: fadeIn 1s ease both;
 }
@@ -764,7 +764,7 @@ h2 {
   to { opacity: 1; transform: scale(1.05); }
 }
 
-/* ===== 鍝嶅簲寮忥細灏忓睆閫傞厤 ===== */
+/* ===== 响应式：小屏适配 ===== */
 @media (max-width: 1024px) {
   .page {
     padding: 60px 40px;
@@ -861,7 +861,7 @@ h2 {
   }
 }
 
-/* ===== 鍥剧墖鏌ョ湅鍣?Lightbox ===== */
+/* ===== 图片查看器 Lightbox ===== */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -979,7 +979,7 @@ h2 {
   }
 }
 
-/* ===== 鍥剧墖鍙偣鍑绘牱寮?===== */
+/* ===== 图片可点击样式 ===== */
 .lightbox-target {
   cursor: zoom-in;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
