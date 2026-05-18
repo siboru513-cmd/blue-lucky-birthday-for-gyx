@@ -44,7 +44,7 @@ class StarFieldSystem {
     }));
   }
 
-  update(width, height) {
+  update(width) {
     this.stars.forEach((star) => {
       star.alpha += star.speed;
       if (star.alpha > 0.95 || star.alpha < 0.18) {
@@ -248,7 +248,7 @@ class BirthdayOpeningAnimation {
     ctx.textBaseline = "middle";
     ctx.font = `700 ${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
     ctx.fillStyle = "#ffffff";
-    ctx.fillText("\u90ed\u9890\u7487\uff0c\u751f\u65e5\u5feb\u4e50\u3002", this.width / 2, this.height * 0.34);
+    ctx.fillText("郭颐璇，生日快乐。", this.width / 2, this.height * 0.34);
 
     return this.samplePixels(ctx, offscreen.width, offscreen.height, 5).map((point, index) => ({
       ...point,
@@ -783,7 +783,7 @@ class BirthdayOpeningAnimation {
     const phaseElapsed = elapsed - this.getPhaseOffset(phase);
 
     this.drawBackground();
-    this.stars.update(this.width, this.height);
+    this.stars.update(this.width);
     this.stars.draw(this.ctx);
     this.updateAmbientDust();
     this.drawAmbientDust();
@@ -859,7 +859,7 @@ if (passwordForm && passwordInput && passwordMessage) {
       return;
     }
 
-    passwordMessage.textContent = "\u518d\u60f3\u60f3\u90a3\u4e2a\u7279\u522b\u7684\u65e5\u5b50\u3002";
+    passwordMessage.textContent = "再想想那个特别的日子。";
     passwordInput.value = "";
     passwordInput.focus();
   });
@@ -908,13 +908,10 @@ document.querySelectorAll("img").forEach((image) => {
 
 if (bgm && musicBtn) {
   const updateMusicButton = (isPlaying) => {
-    musicBtn.textContent = "\u266a";
+    musicBtn.textContent = "♪";
     musicBtn.classList.toggle("playing", isPlaying);
     musicBtn.setAttribute("aria-pressed", String(isPlaying));
-    musicBtn.setAttribute(
-      "aria-label",
-      isPlaying ? "\u6682\u505c\u300a\u665a\u5b89\u300b" : "\u64ad\u653e\u300a\u665a\u5b89\u300b"
-    );
+    musicBtn.setAttribute("aria-label", isPlaying ? "暂停《晚安》" : "播放《晚安》");
   };
 
   updateMusicButton(false);
@@ -949,8 +946,8 @@ if (openHandwrite && handwriteGallery) {
   openHandwrite.addEventListener("click", () => {
     handwriteGallery.classList.toggle("is-open");
     openHandwrite.textContent = handwriteGallery.classList.contains("is-open")
-      ? "\u6536\u8d77\u624b\u5199\u795d\u798f"
-      : "\u6253\u5f00\u624b\u5199\u795d\u798f";
+      ? "收起手写祝福"
+      : "打开手写祝福";
   });
 }
 
@@ -973,7 +970,7 @@ function exitLightboxFullscreen() {
 
   if (lightboxFullscreen) {
     lightboxFullscreen.classList.remove("is-fullscreen");
-    lightboxFullscreen.setAttribute("aria-label", "\u5168\u5c4f\u67e5\u770b");
+    lightboxFullscreen.setAttribute("aria-label", "全屏查看");
   }
 }
 
@@ -999,14 +996,14 @@ function toggleLightboxFullscreen() {
       .requestFullscreen()
       .then(() => {
         lightboxFullscreen.classList.add("is-fullscreen");
-        lightboxFullscreen.setAttribute("aria-label", "\u9000\u51fa\u5168\u5c4f");
+        lightboxFullscreen.setAttribute("aria-label", "退出全屏");
       })
       .catch(() => {});
   } else {
     document.exitFullscreen()
       .then(() => {
         lightboxFullscreen.classList.remove("is-fullscreen");
-        lightboxFullscreen.setAttribute("aria-label", "\u5168\u5c4f\u67e5\u770b");
+        lightboxFullscreen.setAttribute("aria-label", "全屏查看");
       })
       .catch(() => {});
   }
@@ -1047,7 +1044,7 @@ document.addEventListener("keydown", (event) => {
 document.addEventListener("fullscreenchange", () => {
   if (!document.fullscreenElement && lightboxFullscreen) {
     lightboxFullscreen.classList.remove("is-fullscreen");
-    lightboxFullscreen.setAttribute("aria-label", "\u5168\u5c4f\u67e5\u770b");
+    lightboxFullscreen.setAttribute("aria-label", "全屏查看");
   }
 });
 
