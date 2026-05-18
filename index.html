@@ -3,110 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>蓝色幸运信</title>
+  <title>&#x84dd;&#x8272;&#x5e78;&#x8fd0;&#x4fe1;</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="star-field" aria-hidden="true"></div>
 
-  <!-- 密码进入页 -->
   <section id="lockScreen" class="lock-screen">
     <div class="lock-card fade-in">
       <p class="tiny-label">Blue Lucky Letter</p>
-      <h1>蓝色幸运信</h1>
-      <p class="lock-tip">输入那个特别的日子，打开祝福</p>
+      <h1>&#x84dd;&#x8272;&#x5e78;&#x8fd0;&#x4fe1;</h1>
+      <p class="lock-tip">&#x8f93;&#x5165;&#x90a3;&#x4e2a;&#x7279;&#x522b;&#x7684;&#x65e5;&#x5b50;&#xff0c;&#x6253;&#x5f00;&#x8fd9;&#x5c01;&#x795d;&#x798f;</p>
       <form id="passwordForm" class="password-form">
-        <input id="passwordInput" type="text" inputmode="numeric" autocomplete="off" placeholder="请输入密码">
-        <button type="submit">打开</button>
+        <input id="passwordInput" type="text" inputmode="numeric" autocomplete="off" placeholder="&#x8bf7;&#x8f93;&#x5165;&#x5bc6;&#x7801;">
+        <button type="submit">&#x6253;&#x5f00;</button>
       </form>
       <p id="passwordMessage" class="password-message" role="status"></p>
     </div>
   </section>
 
   <main id="mainContent" class="site hidden">
-    <button id="musicToggle" class="music-toggle" type="button" aria-label="播放音乐">♪</button>
-    <audio id="bgm" src="music/bgm.mp3" preload="none" loop></audio>
+    <audio id="bgm" loop preload="auto">
+      <source src="./music/wanan.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" class="music-btn" type="button" aria-label="&#x64ad;&#x653e;&#x300a;&#x665a;&#x5b89;&#x300b;">&#9835;</button>
 
-    <!-- 开场页 -->
-    <section id="opening" class="page opening">
-      <div class="cloud cloud-one"></div>
-      <div class="cloud cloud-two"></div>
-      <div class="cloud cloud-three"></div>
-      <div class="content fade-up">
+    <section id="opening" class="page opening opening-stage">
+      <canvas id="birthdayCanvas" class="birthday-canvas" aria-hidden="true"></canvas>
+      <div class="opening-stage-glow" aria-hidden="true"></div>
+      <div class="content fade-up opening-copy">
         <p class="tiny-label">A letter for your birthday</p>
-        <h2>蓝色幸运信</h2>
+        <h2>&#x84dd;&#x8272;&#x5e78;&#x8fd0;&#x4fe1;</h2>
         <p class="poem">
-          郭颐璇，生日快乐。<br>
-          今天，是属于你的日子。<br>
-          愿蓝色的幸运，<br>
-          悄悄奔向你。
+          &#x90ed;&#x9882;&#x7487;&#xff0c;&#x751f;&#x65e5;&#x5feb;&#x4e50;&#x3002;<br>
+          &#x4eca;&#x5929;&#xff0c;&#x662f;&#x5c5e;&#x4e8e;&#x4f60;&#x7684;&#x65e5;&#x5b50;&#x3002;<br>
+          &#x613f;&#x84dd;&#x8272;&#x7684;&#x5e78;&#x8fd0;&#xff0c;<br>
+          &#x6084;&#x6084;&#x5954;&#x5411;&#x4f60;&#x3002;
         </p>
-        <button class="primary-btn" data-next="#bailu">打开这封祝福</button>
+        <button class="primary-btn" data-next="#ceremony">&#x6253;&#x5f00;&#x8fd9;&#x5c01;&#x795d;&#x798f;</button>
       </div>
     </section>
 
-    <!-- 白鹿页面 -->
-    <section id="bailu" class="page person-page bailu-page">
-      <div class="bailu-inner fade-up">
-        <div class="bailu-text-card">
-          <p class="tiny-label">淡蓝幸运感</p>
-          <h2>给明亮的你</h2>
-          <p>
-            小璇，<br>
-            愿你像你喜欢的她一样，<br>
-            明亮、自信、坚定，<br>
-            永远有属于自己的高光时刻。
-          </p>
-          <button class="ghost-btn" data-next="#wangsulong">下一页</button>
-        </div>
-        <div class="bailu-photo-card">
-          <img src="images/bailu-collage.jpg" alt="白鹿拼贴照片" class="lightbox-target">
-        </div>
-      </div>
-    </section>
-
-    <!-- 汪苏泷页面 -->
-    <section id="wangsulong" class="page person-page wangsulong-page">
-      <div class="wangsulong-inner fade-up">
-        <div class="wangsulong-text-card">
-          <p class="tiny-label">粉蓝晚风感</p>
-          <h2>给喜欢听歌的你</h2>
-          <p>
-            愿你的新一岁，<br>
-            像一首温柔的歌，<br>
-            有晚风，有星光，<br>
-            也有刚刚好的快乐。
-          </p>
-          <button class="ghost-btn" data-next="#yanrenzhong">继续听风</button>
-        </div>
-        <div class="wangsulong-photo-card">
-          <img src="images/wangsulong.jpg" alt="汪苏泷" class="lightbox-target">
-        </div>
-      </div>
-    </section>
-
-    <!-- 颜人中页面 -->
-    <section id="yanrenzhong" class="page person-page yanrenzhong-page">
-      <div class="yanrenzhong-inner fade-up">
-        <div class="yanrenzhong-text-card">
-          <p class="tiny-label">紫蓝夜空感</p>
-          <h2>给温柔的你</h2>
-          <p>
-            愿你所有没说出口的委屈，<br>
-            都有人懂。<br>
-            愿你慢慢走来的每一天，<br>
-            都值得。
-          </p>
-          <button class="ghost-btn" data-next="#ceremony">点亮生日</button>
-        </div>
-        <div class="yanrenzhong-photo-card">
-          <img src="images/yanrenzhong.jpg" alt="颜人中" class="lightbox-target">
-        </div>
-      </div>
-    </section>
-
-    <!-- 生日仪式页 -->
     <section id="ceremony" class="page ceremony-page">
+      <div class="ceremony-sky" aria-hidden="true">
+        <div class="ceremony-beams ceremony-beams-back">
+          <span class="ceremony-beam ceremony-beam-thin ceremony-beam-b1"></span>
+          <span class="ceremony-beam ceremony-beam-thin ceremony-beam-b2"></span>
+          <span class="ceremony-beam ceremony-beam-wide ceremony-beam-b3"></span>
+          <span class="ceremony-beam ceremony-beam-thin ceremony-beam-b4"></span>
+          <span class="ceremony-beam ceremony-beam-thin ceremony-beam-b5"></span>
+          <span class="ceremony-beam ceremony-beam-wide ceremony-beam-b6"></span>
+          <span class="ceremony-beam ceremony-beam-thin ceremony-beam-b7"></span>
+          <span class="ceremony-beam ceremony-beam-thin ceremony-beam-b8"></span>
+          <span class="ceremony-beam ceremony-beam-wide ceremony-beam-b9"></span>
+        </div>
+        <div class="ceremony-aurora"></div>
+        <div class="ceremony-glow ceremony-glow-left"></div>
+        <div class="ceremony-glow ceremony-glow-center"></div>
+        <div class="ceremony-glow ceremony-glow-right"></div>
+        <div class="ceremony-floor-glow"></div>
+        <div class="ceremony-floor-line"></div>
+        <div class="ceremony-meteors">
+          <span class="ceremony-meteor ceremony-meteor-1"></span>
+          <span class="ceremony-meteor ceremony-meteor-2"></span>
+          <span class="ceremony-meteor ceremony-meteor-3"></span>
+          <span class="ceremony-meteor ceremony-meteor-4"></span>
+          <span class="ceremony-meteor ceremony-meteor-5"></span>
+          <span class="ceremony-meteor ceremony-meteor-6"></span>
+          <span class="ceremony-meteor ceremony-meteor-7"></span>
+          <span class="ceremony-meteor ceremony-meteor-8"></span>
+          <span class="ceremony-meteor ceremony-meteor-9"></span>
+          <span class="ceremony-meteor ceremony-meteor-10"></span>
+          <span class="ceremony-meteor ceremony-meteor-11"></span>
+          <span class="ceremony-meteor ceremony-meteor-12"></span>
+          <span class="ceremony-meteor ceremony-meteor-13"></span>
+          <span class="ceremony-meteor ceremony-meteor-14"></span>
+          <span class="ceremony-meteor ceremony-meteor-15"></span>
+          <span class="ceremony-meteor ceremony-meteor-16"></span>
+          <span class="ceremony-meteor ceremony-meteor-17"></span>
+          <span class="ceremony-meteor ceremony-meteor-18"></span>
+          <span class="ceremony-meteor ceremony-meteor-19"></span>
+          <span class="ceremony-meteor ceremony-meteor-20"></span>
+          <span class="ceremony-meteor ceremony-meteor-21"></span>
+          <span class="ceremony-meteor ceremony-meteor-22"></span>
+          <span class="ceremony-meteor ceremony-meteor-23"></span>
+          <span class="ceremony-meteor ceremony-meteor-24"></span>
+          <span class="ceremony-meteor ceremony-meteor-25"></span>
+          <span class="ceremony-meteor ceremony-meteor-26"></span>
+          <span class="ceremony-meteor ceremony-meteor-27"></span>
+          <span class="ceremony-meteor ceremony-meteor-28"></span>
+          <span class="ceremony-meteor ceremony-meteor-29"></span>
+          <span class="ceremony-meteor ceremony-meteor-30"></span>
+          <span class="ceremony-meteor ceremony-meteor-31"></span>
+          <span class="ceremony-meteor ceremony-meteor-32"></span>
+          <span class="ceremony-meteor ceremony-meteor-33"></span>
+          <span class="ceremony-meteor ceremony-meteor-34"></span>
+          <span class="ceremony-meteor ceremony-meteor-35"></span>
+          <span class="ceremony-meteor ceremony-meteor-36"></span>
+        </div>
+        <div class="ceremony-dust">
+          <span class="ceremony-dust-dot ceremony-dust-1"></span>
+          <span class="ceremony-dust-dot ceremony-dust-2"></span>
+          <span class="ceremony-dust-dot ceremony-dust-3"></span>
+          <span class="ceremony-dust-dot ceremony-dust-4"></span>
+          <span class="ceremony-dust-dot ceremony-dust-5"></span>
+          <span class="ceremony-dust-dot ceremony-dust-6"></span>
+          <span class="ceremony-dust-dot ceremony-dust-7"></span>
+          <span class="ceremony-dust-dot ceremony-dust-8"></span>
+        </div>
+        <div class="ceremony-heart" aria-hidden="true"></div>
+      </div>
       <div class="cake" aria-hidden="true">
         <div class="flame"></div>
         <div class="candle"></div>
@@ -118,52 +124,108 @@
         <span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="content fade-up">
-        <p class="tiny-label">Birthday wish</p>
-        <h2>生日快乐。</h2>
+        <p class="tiny-label">A letter for your birthday</p>
+        <h2>&#x84dd;&#x8272;&#x5e78;&#x8fd0;&#x4fe1;</h2>
         <p class="poem">
-          愿你新的一岁，<br>
-          好运常在，快乐常来。
+          &#x90ed;&#x9882;&#x7487;&#xff0c;&#x751f;&#x65e5;&#x5feb;&#x4e50;&#x3002;<br>
+          &#x4eca;&#x5929;&#xff0c;&#x662f;&#x5c5e;&#x4e8e;&#x4f60;&#x7684;&#x65e5;&#x5b50;&#x3002;<br>
+          &#x613f;&#x84dd;&#x8272;&#x7684;&#x5e78;&#x8fd0;&#xff0c;<br>
+          &#x6084;&#x6084;&#x5954;&#x5411;&#x4f60;&#x3002;
         </p>
-        <button class="primary-btn" data-next="#memories">收下星光</button>
+        <button class="primary-btn" data-next="#bailu">&#x6253;&#x5f00;&#x8fd9;&#x5c01;&#x795d;&#x798f;</button>
       </div>
     </section>
 
-    <!-- 回忆碎片页：网格卡片 -->
+    <section id="bailu" class="page person-page bailu-page">
+      <div class="bailu-inner fade-up">
+        <div class="bailu-text-card">
+          <p class="tiny-label">&#x6de1;&#x84dd;&#x5e78;&#x8fd0;&#x613f;</p>
+          <h2>&#x7ed9;&#x660e;&#x4eae;&#x7684;&#x4f60;</h2>
+          <p>
+            &#x5c0f;&#x7487;&#xff0c;<br>
+            &#x613f;&#x4f60;&#x50cf;&#x4f60;&#x559c;&#x6b22;&#x7684;&#x5979;&#x4e00;&#x6837;&#xff0c;<br>
+            &#x660e;&#x4eae;&#x3001;&#x81ea;&#x4fe1;&#x3001;&#x575a;&#x5b9a;&#xff0c;<br>
+            &#x6c38;&#x8fdc;&#x6709;&#x5c5e;&#x4e8e;&#x81ea;&#x5df1;&#x7684;&#x9ad8;&#x5149;&#x65f6;&#x523b;&#x3002;
+          </p>
+          <button class="ghost-btn" data-next="#wangsulong">&#x4e0b;&#x4e00;&#x9875;</button>
+        </div>
+        <div class="bailu-photo-card">
+          <img src="images/bailu-collage.jpg" alt="&#x767d;&#x9e7f;&#x62fc;&#x8d34;&#x7167;&#x7247;" class="lightbox-target">
+        </div>
+      </div>
+    </section>
+
+    <section id="wangsulong" class="page person-page wangsulong-page">
+      <div class="wangsulong-inner fade-up">
+        <div class="wangsulong-text-card">
+          <p class="tiny-label">&#x7c89;&#x84dd;&#x665a;&#x98ce;&#x613f;</p>
+          <h2>&#x7ed9;&#x559c;&#x6b22;&#x542c;&#x6b4c;&#x7684;&#x4f60;</h2>
+          <p>
+            &#x613f;&#x4f60;&#x7684;&#x65b0;&#x4e00;&#x5c81;&#xff0c;<br>
+            &#x50cf;&#x4e00;&#x9996;&#x6e29;&#x67d4;&#x7684;&#x6b4c;&#xff0c;<br>
+            &#x6709;&#x665a;&#x98ce;&#xff0c;&#x6709;&#x661f;&#x5149;&#xff0c;<br>
+            &#x4e5f;&#x6709;&#x521a;&#x521a;&#x597d;&#x7684;&#x5feb;&#x4e50;&#x3002;
+          </p>
+          <button class="ghost-btn" data-next="#yanrenzhong">&#x7ee7;&#x7eed;&#x542c;&#x98ce;</button>
+        </div>
+        <div class="wangsulong-photo-card">
+          <img src="images/wangsulong.jpg" alt="&#x6c6a;&#x82cf;&#x6cf7;" class="lightbox-target">
+        </div>
+      </div>
+    </section>
+
+    <section id="yanrenzhong" class="page person-page yanrenzhong-page">
+      <div class="yanrenzhong-inner fade-up">
+        <div class="yanrenzhong-text-card">
+          <p class="tiny-label">&#x7d2b;&#x84dd;&#x591c;&#x7a7a;&#x613f;</p>
+          <h2>&#x7ed9;&#x6e29;&#x67d4;&#x7684;&#x4f60;</h2>
+          <p>
+            &#x613f;&#x4f60;&#x6240;&#x6709;&#x6ca1;&#x8bf4;&#x51fa;&#x53e3;&#x7684;&#x59d4;&#x5c48;&#xff0c;<br>
+            &#x90fd;&#x6709;&#x4eba;&#x61c2;&#x3002;<br>
+            &#x613f;&#x4f60;&#x6162;&#x6162;&#x8d70;&#x6765;&#x7684;&#x6bcf;&#x4e00;&#x5929;&#xff0c;<br>
+            &#x90fd;&#x503c;&#x5f97;&#x3002;
+          </p>
+          <button class="ghost-btn" data-next="#memories">&#x70b9;&#x4eae;&#x751f;&#x65e5;</button>
+        </div>
+        <div class="yanrenzhong-photo-card">
+          <img src="images/yanrenzhong.jpg" alt="&#x989c;&#x4eba;&#x4e2d;" class="lightbox-target">
+        </div>
+      </div>
+    </section>
+
     <section id="memories" class="page memories-page">
       <div class="content memories-content fade-up">
         <p class="tiny-label">Memory pieces</p>
-        <h2>有些瞬间，我还记得</h2>
+        <h2>&#x6709;&#x4e9b;&#x77ac;&#x95f4;&#xff0c;&#x6211;&#x8fd8;&#x8bb0;&#x5f97;</h2>
         <div class="memory-grid">
-          <div class="memory-card">你曾经出现在我的青春里，这件事本身就很珍贵。</div>
-          <div class="memory-card">有些日子已经过去，但它们确实照亮过我。</div>
-          <div class="memory-card">后来我明白，真诚喜欢过的人，也值得被真诚祝福。</div>
-          <div class="memory-card">今天不谈遗憾，只谈祝福。</div>
-          <div class="memory-card">愿你以后走的每一步，都离快乐更近一点。</div>
+          <div class="memory-card">&#x4f60;&#x66fe;&#x7ecf;&#x51fa;&#x73b0;&#x5728;&#x6211;&#x7684;&#x9752;&#x6625;&#x91cc;&#xff0c;&#x8fd9;&#x4ef6;&#x4e8b;&#x672c;&#x8eab;&#x5c31;&#x5f88;&#x73cd;&#x8d35;&#x3002;</div>
+          <div class="memory-card">&#x6709;&#x4e9b;&#x65e5;&#x5b50;&#x5df2;&#x7ecf;&#x8fc7;&#x53bb;&#xff0c;&#x4f46;&#x5b83;&#x4eec;&#x786e;&#x5b9e;&#x7167;&#x4eae;&#x8fc7;&#x6211;&#x3002;</div>
+          <div class="memory-card">&#x540e;&#x6765;&#x6211;&#x660e;&#x767d;&#xff0c;&#x771f;&#x8bda;&#x559c;&#x6b22;&#x8fc7;&#x7684;&#x4eba;&#xff0c;&#x4e5f;&#x503c;&#x5f97;&#x88ab;&#x771f;&#x8bda;&#x795d;&#x798f;&#x3002;</div>
+          <div class="memory-card">&#x4eca;&#x5929;&#x4e0d;&#x8c08;&#x9057;&#x61be;&#xff0c;&#x53ea;&#x8c08;&#x795d;&#x798f;&#x3002;</div>
+          <div class="memory-card">&#x613f;&#x4f60;&#x4ee5;&#x540e;&#x8d70;&#x7684;&#x6bcf;&#x4e00;&#x6b65;&#xff0c;&#x90fd;&#x79bb;&#x5feb;&#x4e50;&#x66f4;&#x8fd1;&#x4e00;&#x70b9;&#x3002;</div>
         </div>
-        <button class="primary-btn" data-next="#handwrite">看一页心意</button>
+        <button class="primary-btn" data-next="#handwrite">&#x770b;&#x4e00;&#x9875;&#x5fc3;&#x610f;</button>
       </div>
     </section>
 
-    <!-- 手写祝福页 -->
     <section id="handwrite" class="page handwrite-page">
       <div class="content handwrite-content fade-up">
         <p class="tiny-label">Handwritten wish</p>
-        <h2>这一页，是我亲手写给你的。</h2>
+        <h2>&#x8fd9;&#x4e00;&#x9875;&#xff0c;&#x662f;&#x6211;&#x4eb2;&#x624b;&#x5199;&#x7ed9;&#x4f60;&#x7684;&#x3002;</h2>
         <p class="poem">
-          有些话，打出来是祝福，<br>
-          写下来是心意。
+          &#x6709;&#x4e9b;&#x8bdd;&#xff0c;&#x6253;&#x51fa;&#x6765;&#x662f;&#x795d;&#x798f;&#xff0c;<br>
+          &#x5199;&#x4e0b;&#x6765;&#x662f;&#x5fc3;&#x610f;&#x3002;
         </p>
-        <button id="openHandwrite" class="primary-btn" type="button">打开手写祝福</button>
+        <button id="openHandwrite" class="primary-btn" type="button">&#x6253;&#x5f00;&#x624b;&#x5199;&#x795d;&#x798f;</button>
         <div id="handwriteGallery" class="handwrite-gallery" aria-live="polite">
-          <img src="images/handwrite-1.jpg" alt="手写祝福第1页" class="lightbox-target">
-          <img src="images/handwrite-2.jpg" alt="手写祝福第2页" class="lightbox-target">
-          <img src="images/handwrite-3.jpg" alt="手写祝福第3页" class="lightbox-target">
+          <img src="images/handwrite-1.jpg" alt="&#x624b;&#x5199;&#x795d;&#x798f;&#x7b2c; 1 &#x9875;" class="lightbox-target">
+          <img src="images/handwrite-2.jpg" alt="&#x624b;&#x5199;&#x795d;&#x798f;&#x7b2c; 2 &#x9875;" class="lightbox-target">
+          <img src="images/handwrite-3.jpg" alt="&#x624b;&#x5199;&#x795d;&#x798f;&#x7b2c; 3 &#x9875;" class="lightbox-target">
         </div>
-        <button class="ghost-btn after-gallery" data-next="#ending">去最后一页</button>
+        <button class="ghost-btn after-gallery" data-next="#ending">&#x53bb;&#x6700;&#x540e;&#x4e00;&#x9875;</button>
       </div>
     </section>
 
-    <!-- 结尾页 -->
     <section id="ending" class="page ending-page">
       <div class="ending-particles" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span>
@@ -171,26 +233,25 @@
       </div>
       <div class="content letter-card fade-up">
         <p class="poem">
-          生日快乐。<br>
-          愿你新的一岁，<br>
-          蓝色常伴，幸运常在。<br><br>
-          愿你永远明亮，<br>
-          永远自由，<br>
-          永远被温柔以待。
+          &#x751f;&#x65e5;&#x5feb;&#x4e50;&#x3002;<br>
+          &#x613f;&#x4f60;&#x65b0;&#x7684;&#x4e00;&#x5c81;&#xff0c;<br>
+          &#x84dd;&#x8272;&#x5e38;&#x4f34;&#xff0c;&#x5e78;&#x8fd0;&#x5e38;&#x5728;&#x3002;<br><br>
+          &#x613f;&#x4f60;&#x6c38;&#x8fdc;&#x660e;&#x4eae;&#xff0c;<br>
+          &#x6c38;&#x8fdc;&#x81ea;&#x7531;&#xff0c;<br>
+          &#x6c38;&#x8fdc;&#x88ab;&#x6e29;&#x67d4;&#x4ee5;&#x5f85;&#x3002;
         </p>
-        <p class="signature">—— 一个真心祝你生日快乐的人</p>
+        <p class="signature">&#x4e00;&#x4e2a;&#x771f;&#x5fc3;&#x795d;&#x4f60;&#x751f;&#x65e5;&#x5feb;&#x4e50;&#x7684;&#x4eba;</p>
       </div>
     </section>
   </main>
 
-  <!-- 图片查看器 Lightbox -->
-  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="图片查看器">
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="&#x56fe;&#x7247;&#x67e5;&#x770b;&#x5668;">
     <div class="lightbox-overlay"></div>
     <div class="lightbox-content">
       <img id="lightboxImage" class="lightbox-image" src="" alt="">
     </div>
-    <button id="lightboxFullscreen" class="lightbox-btn lightbox-fullscreen" type="button" aria-label="全屏查看">⛶</button>
-    <button id="lightboxClose" class="lightbox-btn lightbox-close" type="button" aria-label="关闭图片查看器">&times;</button>
+    <button id="lightboxFullscreen" class="lightbox-btn lightbox-fullscreen" type="button" aria-label="&#x5168;&#x5c4f;&#x67e5;&#x770b;">&#9974;</button>
+    <button id="lightboxClose" class="lightbox-btn lightbox-close" type="button" aria-label="&#x5173;&#x95ed;&#x56fe;&#x7247;&#x67e5;&#x770b;&#x5668;">&times;</button>
   </div>
 
   <script src="script.js"></script>
