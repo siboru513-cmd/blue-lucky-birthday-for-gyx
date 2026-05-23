@@ -241,14 +241,21 @@ class BirthdayOpeningAnimation {
     offscreen.width = this.width;
     offscreen.height = this.height;
     const ctx = offscreen.getContext("2d");
-    const fontSize = Math.max(44, Math.min(92, this.width * 0.075));
+    const text = "郭颐璇，生日快乐。";
+    let fontSize = Math.max(52, Math.min(132, this.width * 0.095));
 
     ctx.clearRect(0, 0, offscreen.width, offscreen.height);
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.font = `700 ${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+    const maxTextWidth = this.width * 0.88;
+    const measuredWidth = ctx.measureText(text).width;
+    if (measuredWidth > maxTextWidth) {
+      fontSize = Math.max(44, fontSize * (maxTextWidth / measuredWidth));
+    }
+    ctx.font = `700 ${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
     ctx.fillStyle = "#ffffff";
-    ctx.fillText("郭颐璇，生日快乐。", this.width / 2, this.height * 0.34);
+    ctx.fillText(text, this.width / 2, this.height * 0.34);
 
     return this.samplePixels(ctx, offscreen.width, offscreen.height, 5).map((point, index) => ({
       ...point,
@@ -261,8 +268,8 @@ class BirthdayOpeningAnimation {
     const stages = [];
     const baseX = this.width / 2;
     const baseY = this.height * 0.64;
-    const cakeWidth = Math.min(this.width * 0.28, 260);
-    const layerHeight = Math.min(this.height * 0.06, 44);
+    const cakeWidth = Math.min(this.width * 0.38, 380);
+    const layerHeight = Math.min(this.height * 0.078, 58);
 
     const drawStage = (drawer) => {
       const offscreen = document.createElement("canvas");
@@ -740,7 +747,7 @@ class BirthdayOpeningAnimation {
       this.timeline.transition +
       this.timeline.buildCake;
     const zoomElapsed = Math.max(0, elapsed - buildEnd);
-    const scale = phase === "cake_zoom_in" ? 1 + Math.min(0.14, zoomElapsed / this.timeline.cakeZoomIn * 0.14) : 1;
+    const scale = phase === "cake_zoom_in" ? 1 + Math.min(0.22, zoomElapsed / this.timeline.cakeZoomIn * 0.22) : 1;
     const centerX = this.width / 2;
     const centerY = this.height * 0.64;
 
