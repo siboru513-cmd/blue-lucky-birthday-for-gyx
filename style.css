@@ -475,8 +475,10 @@ h2 {
 .ceremony-page {
   isolation: isolate;
   background:
-    radial-gradient(circle at 50% 86%, rgba(255,255,255,0.98), rgba(255,244,251,0.22) 16%, transparent 40%),
-    linear-gradient(90deg, #6d86e6 0%, #f29fd8 24%, #c8b6ff 49%, #7cc7ff 71%, #d996ee 100%);
+    radial-gradient(ellipse at 50% 92%, rgba(255,255,255,0.96), rgba(255, 220, 250, 0.44) 14%, rgba(142, 207, 255, 0.22) 34%, transparent 58%),
+    radial-gradient(ellipse at 35% 46%, rgba(255, 121, 210, 0.62), rgba(255, 188, 236, 0.34) 25%, transparent 48%),
+    radial-gradient(ellipse at 64% 43%, rgba(91, 195, 255, 0.62), rgba(189, 233, 255, 0.28) 27%, transparent 50%),
+    linear-gradient(90deg, #5f8fe9 0%, #7c7de7 12%, #ec77d2 27%, #d5a5ff 42%, #65bbf7 63%, #827de8 81%, #d86be5 100%);
 }
 
 .ceremony-sky,
@@ -505,10 +507,19 @@ h2 {
   inset: 0;
   z-index: 0;
   background:
-    radial-gradient(circle at 50% 86%, rgba(255,255,255,0.84), transparent 14%),
-    radial-gradient(circle at 20% 42%, rgba(255,255,255,0.18), transparent 18%),
-    radial-gradient(circle at 78% 24%, rgba(255,255,255,0.18), transparent 16%);
-  filter: blur(18px);
+    linear-gradient(90deg, rgba(255,255,255,0.18), transparent 7%, rgba(255,255,255,0.44) 15%, transparent 21%, rgba(255,255,255,0.28) 29%, transparent 36%, rgba(255,255,255,0.52) 49%, transparent 55%, rgba(255,255,255,0.38) 66%, transparent 72%, rgba(255,255,255,0.58) 84%, transparent 91%),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,0.05) 0 4.6%,
+      rgba(255,255,255,0.42) 4.6% 4.78%,
+      rgba(190,238,255,0.16) 4.78% 5.18%,
+      transparent 5.18% 10.2%),
+    repeating-linear-gradient(90deg,
+      transparent 0 8.4%,
+      rgba(255, 197, 247, 0.42) 8.4% 8.52%,
+      rgba(255,255,255,0.18) 8.52% 8.72%,
+      transparent 8.72% 10.5%);
+  filter: blur(0.2px);
+  opacity: 0.96;
 }
 
 .ceremony-page::after {
@@ -517,8 +528,11 @@ h2 {
   inset: 0;
   z-index: 0;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.18), transparent 18%, transparent 84%, rgba(255,255,255,0.06)),
-    radial-gradient(circle at 50% 92%, rgba(255,255,255,0.34), transparent 24%);
+    linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02) 32%, rgba(255,255,255,0.12) 70%, rgba(255,255,255,0.42)),
+    radial-gradient(ellipse at 50% 88%, rgba(255,255,255,0.94), rgba(255, 217, 249, 0.44) 17%, rgba(151, 212, 255, 0.2) 38%, transparent 62%),
+    radial-gradient(circle at 12% 90%, rgba(174, 252, 255, 0.42), transparent 10%),
+    radial-gradient(circle at 26% 90%, rgba(255, 255, 210, 0.34), transparent 9%),
+    radial-gradient(circle at 82% 88%, rgba(255, 224, 250, 0.42), transparent 13%);
   mix-blend-mode: screen;
 }
 
@@ -534,53 +548,53 @@ h2 {
 }
 
 .ceremony-beam-thin {
-  width: 2px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.8) 22%, rgba(255,255,255,0.18) 62%, rgba(255,255,255,0.02));
+  width: 3px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.96) 20%, rgba(255,242,255,0.38) 66%, rgba(255,255,255,0.08));
   box-shadow:
-    0 0 18px rgba(255,255,255,0.58),
-    0 0 36px rgba(167, 223, 255, 0.24);
-  opacity: 0.74;
+    0 0 24px rgba(255,255,255,0.86),
+    0 0 58px rgba(179, 233, 255, 0.46);
+  opacity: 0.9;
   animation: beamFlicker 9s ease-in-out infinite;
 }
 
 .ceremony-beam-wide {
-  width: clamp(44px, 4vw, 70px);
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.2) 20%, rgba(255,255,255,0.08) 68%, rgba(255,255,255,0));
-  opacity: 0.68;
-  filter: blur(0.4px);
+  width: clamp(88px, 7vw, 146px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.42) 20%, rgba(169, 224, 255, 0.22) 58%, rgba(255,255,255,0.04));
+  opacity: 0.86;
+  filter: blur(1.2px);
   animation: beamShift 17s ease-in-out infinite;
 }
 
-.ceremony-beam-b1 { left: 3%; animation-delay: 0.2s; }
-.ceremony-beam-b2 { left: 9%; animation-delay: 1.2s; }
-.ceremony-beam-b3 { left: 18%; animation-delay: 0.6s; }
-.ceremony-beam-b4 { left: 31%; animation-delay: 1.8s; }
-.ceremony-beam-b5 { left: 49%; animation-delay: 0.9s; }
-.ceremony-beam-b6 { left: 61%; animation-delay: 1.4s; }
-.ceremony-beam-b7 { left: 74%; animation-delay: 0.4s; }
-.ceremony-beam-b8 { left: 84%; animation-delay: 2s; }
-.ceremony-beam-b9 { left: 92%; animation-delay: 1.1s; }
+.ceremony-beam-b1 { left: 2.6%; animation-delay: 0.2s; }
+.ceremony-beam-b2 { left: 10.8%; animation-delay: 1.2s; }
+.ceremony-beam-b3 { left: 18.8%; animation-delay: 0.6s; }
+.ceremony-beam-b4 { left: 28.2%; animation-delay: 1.8s; }
+.ceremony-beam-b5 { left: 49.5%; animation-delay: 0.9s; }
+.ceremony-beam-b6 { left: 65.2%; animation-delay: 1.4s; }
+.ceremony-beam-b7 { left: 72.8%; animation-delay: 0.4s; }
+.ceremony-beam-b8 { left: 84.5%; animation-delay: 2s; }
+.ceremony-beam-b9 { left: 91.2%; animation-delay: 1.1s; }
 
 .ceremony-aurora {
   inset: 0;
   z-index: 2;
   background:
-    linear-gradient(90deg, rgba(255,255,255,0.1), transparent 10%, rgba(255,235,247,0.28) 24%, rgba(255,255,255,0.06) 42%, rgba(187,231,255,0.28) 66%, rgba(255,219,246,0.28) 84%, rgba(255,255,255,0.08)),
+    linear-gradient(90deg, rgba(93, 172, 255, 0.26), rgba(255,255,255,0.18) 8%, rgba(255,126,211,0.46) 24%, rgba(211, 172, 255, 0.3) 42%, rgba(132,221,255,0.48) 64%, rgba(255,128,225,0.44) 86%, rgba(255,255,255,0.16)),
     repeating-linear-gradient(90deg,
-      rgba(255,255,255,0.02) 0 5.8%,
-      rgba(255,255,255,0.16) 5.8% 6.1%,
+      rgba(255,255,255,0.03) 0 4.8%,
+      rgba(255,255,255,0.28) 4.8% 5.05%,
       transparent 6.1% 10.8%);
   mix-blend-mode: screen;
-  opacity: 0.95;
+  opacity: 1;
   animation: pulseAurora 9s ease-in-out infinite alternate;
 }
 
 .ceremony-heart {
   left: 50%;
-  top: 51%;
-  width: min(72vw, 900px);
-  aspect-ratio: 1 / 0.84;
-  transform: translate(-50%, -48.5%);
+  top: 49%;
+  width: min(64vw, 860px);
+  aspect-ratio: 1 / 0.82;
+  transform: translate(-50%, -50%);
   z-index: 3;
   opacity: 0.92;
 }
@@ -592,10 +606,10 @@ h2 {
   width: 50%;
   height: 72%;
   top: 11%;
-  border: 2.2px solid rgba(255, 249, 246, 0.86);
+  border: 2px solid rgba(255, 252, 236, 0.64);
   filter:
-    drop-shadow(0 0 12px rgba(255,255,255,0.34))
-    drop-shadow(0 0 28px rgba(255, 231, 245, 0.18));
+    drop-shadow(0 0 10px rgba(255,255,255,0.42))
+    drop-shadow(0 0 28px rgba(255, 236, 194, 0.24));
 }
 
 .ceremony-heart::before {
@@ -617,55 +631,55 @@ h2 {
 }
 
 .ceremony-glow {
-  top: -8%;
-  bottom: -8%;
+  top: -4%;
+  bottom: -6%;
   z-index: 2;
   mix-blend-mode: screen;
-  filter: blur(18px);
+  filter: blur(16px);
 }
 
 .ceremony-glow-left {
-  left: 12%;
-  width: 22%;
-  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255, 198, 234, 0.32) 18%, rgba(255, 184, 227, 0.52) 52%, rgba(255,255,255,0));
+  left: 9%;
+  width: 31%;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255, 202, 238, 0.48) 16%, rgba(255, 116, 210, 0.66) 52%, rgba(255,255,255,0));
 }
 
 .ceremony-glow-center {
   left: 50%;
-  width: 18%;
+  width: 24%;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.22) 12%, rgba(255,246,255,0.44) 44%, rgba(255,255,255,0));
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(255,255,255,0.42) 12%, rgba(246,252,255,0.66) 48%, rgba(255,255,255,0));
 }
 
 .ceremony-glow-right {
-  right: 12%;
-  width: 22%;
-  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(179, 231, 255, 0.3) 18%, rgba(164, 222, 255, 0.5) 54%, rgba(255,255,255,0));
+  right: 8%;
+  width: 33%;
+  background: linear-gradient(180deg, rgba(255,255,255,0), rgba(180, 234, 255, 0.48) 16%, rgba(86, 194, 255, 0.62) 54%, rgba(255,255,255,0));
 }
 
 .ceremony-floor-glow {
   left: 50%;
-  bottom: 5%;
-  width: min(72vw, 980px);
-  height: 210px;
+  bottom: 2%;
+  width: min(86vw, 1240px);
+  height: 280px;
   transform: translateX(-50%);
   z-index: 2;
   background:
-    radial-gradient(circle at center, rgba(255,255,255,0.94), rgba(255,240,251,0.36) 22%, rgba(255,255,255,0.1) 42%, transparent 70%);
-  filter: blur(12px);
+    radial-gradient(ellipse at center, rgba(255,255,255,0.98), rgba(255, 224, 250, 0.5) 20%, rgba(151, 216, 255, 0.26) 42%, transparent 74%);
+  filter: blur(14px);
 }
 
 .ceremony-floor-line {
   left: 50%;
-  bottom: 8.3%;
-  width: min(86vw, 1180px);
+  bottom: 8.2%;
+  width: min(86vw, 1280px);
   height: 2px;
   transform: translateX(-50%);
   z-index: 3;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.62) 16%, rgba(255,255,255,0.92) 50%, rgba(255,255,255,0.62) 84%, transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.72) 14%, rgba(255,255,255,0.98) 50%, rgba(255,255,255,0.72) 86%, transparent);
   box-shadow:
-    0 0 16px rgba(255,255,255,0.76),
-    0 0 36px rgba(183, 227, 255, 0.34);
+    0 0 18px rgba(255,255,255,0.88),
+    0 0 42px rgba(183, 227, 255, 0.48);
 }
 
 .ceremony-meteors {
@@ -763,7 +777,6 @@ h2 {
 .ceremony-dust-6 { left: 76%; top: 36%; animation-delay: -6.2s; }
 .ceremony-dust-7 { left: 88%; top: 64%; animation-delay: -7.3s; }
 .ceremony-dust-8 { left: 94%; top: 16%; animation-delay: -8.1s; }
-}
 
 .cake {
   position: absolute;
@@ -885,41 +898,239 @@ h2 {
 }
 
 .memories-page {
+  isolation: isolate;
+  padding: 72px 56px;
   background:
-    radial-gradient(circle at 10% 18%, rgba(255,255,255,0.72), transparent 28%),
-    linear-gradient(180deg, #eaf8ff, #c9eaff 62%, #edf9ff);
+    linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.18) 42%, rgba(255,255,255,0.58)),
+    radial-gradient(ellipse at 18% 16%, rgba(255, 255, 255, 0.86), rgba(232, 248, 255, 0.34) 26%, transparent 52%),
+    radial-gradient(ellipse at 82% 74%, rgba(255, 238, 188, 0.28), transparent 34%),
+    linear-gradient(135deg, #f7fcff 0%, #e8f7ff 30%, #d8edff 62%, #f2f9ff 100%);
 }
 
+.memories-page::before,
+.memories-page::after,
+.memory-breeze,
+.memory-breeze span {
+  position: absolute;
+  pointer-events: none;
+}
+
+.memories-page::before {
+  content: "";
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(106deg, transparent 0 14%, rgba(107, 146, 188, 0.08) 14.2% 14.8%, transparent 15% 31%, rgba(255,255,255,0.36) 31.2% 32%, transparent 32.2% 48%, rgba(107, 146, 188, 0.07) 48.2% 49%, transparent 49.2%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 1px, transparent 1px 128px);
+  opacity: 0.42;
+  transform: skewX(-8deg) translateX(-4%);
+}
+
+.memories-page::after {
+  content: "";
+  inset: auto 0 0;
+  height: 26%;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(255,255,255,0.86), rgba(255, 244, 219, 0.32) 34%, transparent 72%);
+  opacity: 0.82;
+}
+
+.memory-breeze {
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.memory-glow {
+  border-radius: 50%;
+  filter: blur(28px);
+  mix-blend-mode: screen;
+  animation: memoryGlowBreath 8s ease-in-out infinite alternate;
+}
+
+.memory-glow-1 {
+  left: 5%;
+  top: 8%;
+  width: 34vw;
+  height: 34vw;
+  background: rgba(255,255,255,0.62);
+}
+
+.memory-glow-2 {
+  right: -8%;
+  bottom: 4%;
+  width: 38vw;
+  height: 30vw;
+  background: rgba(255, 236, 187, 0.34);
+  animation-delay: -2s;
+}
+
+.memory-glow-3 {
+  left: 44%;
+  top: 32%;
+  width: 28vw;
+  height: 24vw;
+  background: rgba(160, 214, 255, 0.3);
+  animation-delay: -4s;
+}
+
+.memory-bokeh {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.92), rgba(255, 231, 174, 0.5) 42%, transparent 72%);
+  filter: blur(0.2px);
+  opacity: 0.64;
+  animation: memoryBokehFloat 14s ease-in-out infinite;
+}
+
+.memory-bokeh-1 { left: 17%; top: 28%; width: 10px; height: 10px; animation-delay: 0s; }
+.memory-bokeh-2 { left: 34%; top: 18%; width: 6px; height: 6px; animation-delay: -5s; }
+.memory-bokeh-3 { right: 24%; top: 31%; width: 12px; height: 12px; animation-delay: -8s; }
+.memory-bokeh-4 { right: 14%; bottom: 28%; width: 8px; height: 8px; animation-delay: -2s; }
+.memory-bokeh-5 { left: 25%; bottom: 22%; width: 7px; height: 7px; animation-delay: -10s; }
+
+.memory-line {
+  width: min(36vw, 520px);
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.74), rgba(154, 196, 236, 0.18), transparent);
+  opacity: 0.46;
+  transform: rotate(-12deg);
+  animation: memoryWindDrift 11s ease-in-out infinite;
+}
+
+.memory-line-1 { left: 5%; top: 24%; animation-delay: -1s; }
+.memory-line-2 { right: 2%; top: 48%; width: min(32vw, 460px); animation-delay: -4s; }
+.memory-line-3 { left: 30%; bottom: 22%; width: min(38vw, 560px); animation-delay: -7s; }
+
 .memories-content {
-  max-width: var(--max-w);
+  z-index: 2;
+  max-width: 1180px;
+}
+
+.memories-content::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -46px;
+  z-index: -1;
+  width: min(58vw, 720px);
+  height: 220px;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center, rgba(255,255,255,0.74), rgba(190, 224, 255, 0.28) 44%, transparent 72%);
+  filter: blur(18px);
+  transform: translateX(-50%);
+}
+
+.memories-page .tiny-label {
+  color: rgba(83, 124, 190, 0.78);
+  letter-spacing: 2.8px;
+}
+
+.memories-page h2 {
+  color: #274b93;
+  text-shadow:
+    0 12px 28px rgba(255,255,255,0.82),
+    0 18px 44px rgba(87, 132, 199, 0.16);
 }
 
 .memory-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  margin: 32px 0 40px;
+  gap: 24px;
+  margin: 34px 0 38px;
+  perspective: 1000px;
 }
 
 .memory-card {
-  padding: 28px 24px;
-  border: 1px solid rgba(255,255,255,0.65);
-  border-radius: 18px;
-  color: #25517f;
+  position: relative;
+  min-height: 116px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 30px;
+  border: 1px solid rgba(117, 169, 218, 0.28);
+  border-radius: 16px;
+  color: #2f4f73;
   font-size: 17px;
   line-height: 1.75;
   text-align: center;
-  background: rgba(255,255,255,0.45);
-  box-shadow: 0 12px 30px rgba(57, 126, 199, 0.12);
-  backdrop-filter: blur(16px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.7), rgba(255,255,255,0.36)),
+    rgba(237, 248, 255, 0.36);
+  box-shadow:
+    0 18px 42px rgba(75, 125, 180, 0.12),
+    inset 0 1px 0 rgba(255,255,255,0.72);
+  backdrop-filter: blur(18px) saturate(1.14);
+  transform: rotate(var(--memory-tilt, 0deg)) translateY(var(--memory-lift, 0));
+  transition: transform 0.35s ease, box-shadow 0.35s ease, background 0.35s ease, border-color 0.35s ease;
   cursor: default;
+  overflow: hidden;
 }
 
+.memory-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255,255,255,0.72), transparent 24%),
+    linear-gradient(115deg, rgba(255,255,255,0.26), transparent 42%);
+  opacity: 0.72;
+}
+
+.memory-card::after {
+  content: "";
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  width: 52px;
+  height: 1px;
+  background: rgba(107, 157, 207, 0.22);
+  transform: rotate(-8deg);
+}
+
+.memory-card:nth-child(1) { --memory-tilt: -1.4deg; --memory-lift: 2px; }
+.memory-card:nth-child(2) { --memory-tilt: 0.7deg; --memory-lift: -8px; }
+.memory-card:nth-child(3) { --memory-tilt: -0.8deg; --memory-lift: 4px; }
+.memory-card:nth-child(4) { --memory-tilt: 1.2deg; --memory-lift: -2px; }
+.memory-card:nth-child(5) { --memory-tilt: -0.5deg; --memory-lift: 8px; }
+.memory-card:nth-child(6) { --memory-tilt: 1deg; --memory-lift: -4px; }
+
+.memory-card {
+  animation: memoryPaperIn 0.8s ease both;
+}
+
+.memory-card:nth-child(1) { animation-delay: 0.05s; }
+.memory-card:nth-child(2) { animation-delay: 0.12s; }
+.memory-card:nth-child(3) { animation-delay: 0.19s; }
+.memory-card:nth-child(4) { animation-delay: 0.26s; }
+.memory-card:nth-child(5) { animation-delay: 0.33s; }
+.memory-card:nth-child(6) { animation-delay: 0.4s; }
+
 .memory-card:hover {
-  transform: translateY(-6px);
-  background: rgba(255,255,255,0.7);
-  box-shadow: 0 20px 44px rgba(57, 126, 199, 0.18);
+  transform: rotate(0deg) translateY(-8px);
+  border-color: rgba(93, 151, 210, 0.4);
+  background:
+    linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.48)),
+    rgba(237, 248, 255, 0.44);
+  box-shadow:
+    0 24px 56px rgba(73, 120, 180, 0.18),
+    inset 0 1px 0 rgba(255,255,255,0.86);
+}
+
+.memories-page .primary-btn {
+  background: linear-gradient(135deg, #86c8ff, #5b91e2 58%, #8297ef 100%);
+  box-shadow:
+    0 16px 34px rgba(82, 134, 216, 0.22),
+    0 6px 18px rgba(255,255,255,0.34) inset;
+}
+
+.memories-page .primary-btn:hover {
+  box-shadow:
+    0 20px 44px rgba(82, 134, 216, 0.28),
+    0 6px 18px rgba(255,255,255,0.4) inset;
 }
 
 .handwrite-page {
@@ -1255,6 +1466,27 @@ h2 {
   50% { transform: translateY(-40px) scale(1); }
 }
 
+@keyframes memoryGlowBreath {
+  from { opacity: 0.58; transform: translate3d(0, 0, 0) scale(0.98); }
+  to { opacity: 0.9; transform: translate3d(12px, -10px, 0) scale(1.04); }
+}
+
+@keyframes memoryBokehFloat {
+  0%, 100% { opacity: 0.28; transform: translate3d(0, 16px, 0) scale(0.82); }
+  35% { opacity: 0.72; }
+  60% { opacity: 0.5; transform: translate3d(18px, -22px, 0) scale(1.08); }
+}
+
+@keyframes memoryWindDrift {
+  0%, 100% { opacity: 0.18; transform: translateX(-22px) rotate(-12deg); }
+  45% { opacity: 0.58; transform: translateX(24px) rotate(-12deg); }
+}
+
+@keyframes memoryPaperIn {
+  from { opacity: 0; transform: rotate(var(--memory-tilt, 0deg)) translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: rotate(var(--memory-tilt, 0deg)) translateY(var(--memory-lift, 0)) scale(1); }
+}
+
 @keyframes goldFloat {
   0%, 100% { opacity: 0; transform: translateY(0) scale(0.5); }
   25% { opacity: 0.8; }
@@ -1297,6 +1529,16 @@ h2 {
 
   .memory-grid {
     grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .memories-page {
+    padding: 64px 34px;
+  }
+
+  .memory-card {
+    min-height: 108px;
+    padding: 24px 24px;
   }
 
   h1 { font-size: 36px; }
@@ -1345,7 +1587,33 @@ h2 {
 
   .memory-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 16px;
+    margin: 28px 0 32px;
+  }
+
+  .memories-page {
+    padding: 56px 20px;
+  }
+
+  .memories-content::before {
+    width: 92vw;
+  }
+
+  .memory-glow-1,
+  .memory-glow-2,
+  .memory-glow-3 {
+    width: 76vw;
+    height: 52vw;
+  }
+
+  .memory-card {
+    min-height: 98px;
+    padding: 22px 20px;
+    transform: translateY(var(--memory-lift, 0));
+  }
+
+  .memory-card:hover {
+    transform: translateY(-6px);
   }
 
   .handwrite-gallery img {

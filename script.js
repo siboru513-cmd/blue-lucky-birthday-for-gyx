@@ -151,10 +151,14 @@ class BirthdayOpeningAnimation {
     this.cakeParticles = [];
     this.cakeTargets = [];
     this.cakeTargetsByStage = new Map();
+    this.wishParticles = [];
+    this.wishTargets = [];
     this.ambientDust = [];
     this.nextLaunchAt = 0;
     this.launchIndex = 0;
     this.copyShown = false;
+    this.wishShown = false;
+    this.autoNavigated = false;
     this.resizeRaf = 0;
 
     this.timeline = {
@@ -164,6 +168,7 @@ class BirthdayOpeningAnimation {
       transition: 1400,
       buildCake: 5200,
       cakeZoomIn: 4200,
+      wishHold: 5000,
     };
 
     this.handleResize = this.handleResize.bind(this);
@@ -179,6 +184,8 @@ class BirthdayOpeningAnimation {
     this.phaseStart = performance.now();
     this.lastTimestamp = this.phaseStart;
     this.copyShown = false;
+    this.wishShown = false;
+    this.autoNavigated = false;
     this.copyBlock?.classList.remove("is-ready");
     this.resize();
     window.addEventListener("resize", this.handleResize);
@@ -210,6 +217,7 @@ class BirthdayOpeningAnimation {
     this.textChunks = this.chunkTargets(this.textTargets, 7);
     this.cakeTargets = this.buildCakeTargets();
     this.cakeTargetsByStage = this.groupCakeTargets(this.cakeTargets);
+    this.wishTargets = this.buildWishTargets();
     this.resetAnimationState();
   }
 
@@ -218,9 +226,12 @@ class BirthdayOpeningAnimation {
     this.sparkBursts = [];
     this.textParticles = [];
     this.cakeParticles = this.cakeTargets.map((target) => this.createCakeParticle(target));
+    this.wishParticles = [];
     this.nextLaunchAt = 450;
     this.launchIndex = 0;
     this.copyShown = false;
+    this.wishShown = false;
+    this.autoNavigated = false;
     this.copyBlock?.classList.remove("is-ready");
     this.phaseStart = performance.now();
   }
@@ -256,6 +267,34 @@ class BirthdayOpeningAnimation {
     ctx.font = `700 ${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
     ctx.fillStyle = "#ffffff";
     ctx.fillText(text, this.width / 2, this.height * 0.34);
+
+    return this.samplePixels(ctx, offscreen.width, offscreen.height, 5).map((point, index) => ({
+      ...point,
+      size: 1.8 + Math.random() * 2.2,
+      color: this.pickPaletteColor(index),
+    }));
+  }
+
+  buildWishTargets() {
+    const offscreen = document.createElement("canvas");
+    offscreen.width = this.width;
+    offscreen.height = this.height;
+    const ctx = offscreen.getContext("2d");
+    const text = "许个愿望吧";
+    let fontSize = Math.max(48, Math.min(118, this.width * 0.08));
+
+    ctx.clearRect(0, 0, offscreen.width, offscreen.height);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `700 ${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+    const maxTextWidth = this.width * 0.72;
+    const measuredWidth = ctx.measureText(text).width;
+    if (measuredWidth > maxTextWidth) {
+      fontSize = Math.max(42, fontSize * (maxTextWidth / measuredWidth));
+    }
+    ctx.font = `700 ${fontSize}px "Microsoft YaHei", "PingFang SC", sans-serif`;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText(text, this.width / 2, this.height * 0.35);
 
     return this.samplePixels(ctx, offscreen.width, offscreen.height, 5).map((point, index) => ({
       ...point,
@@ -459,6 +498,20 @@ class BirthdayOpeningAnimation {
     };
   }
 
+  createWishParticle(target) {
+    return {
+      x: this.width / 2 + (Math.random() - 0.5) * 260,
+      y: this.height * 0.56 + (Math.random() - 0.5) * 140,
+      tx: target.x,
+      ty: target.y,
+      vx: (Math.random() - 0.5) * 4,
+      vy: (Math.random() - 0.5) * 4,
+      size: target.size,
+      color: target.color,
+      alpha: 0,
+    };
+  }
+
   pickPaletteColor(index) {
     return this.palette[index % this.palette.length];
   }
@@ -538,6 +591,13 @@ class BirthdayOpeningAnimation {
         this.timeline.textHold +
         this.timeline.transition +
         this.timeline.buildCake,
+      cakeZoomIn:
+        this.timeline.launchFireworks +
+        this.timeline.formText +
+        this.timeline.textHold +
+        this.timeline.transition +
+        this.timeline.buildCake +
+        this.timeline.cakeZoomIn,
     };
 
     if (elapsed < marks.launchFireworks) {
@@ -555,7 +615,10 @@ class BirthdayOpeningAnimation {
     if (elapsed < marks.buildCake) {
       return "build_particle_strawberry_cake";
     }
-    return "cake_zoom_in";
+    if (elapsed < marks.cakeZoomIn) {
+      return "cake_zoom_in";
+    }
+    return "wish_hold";
   }
 
   updateAmbientDust() {
@@ -592,7 +655,7 @@ class BirthdayOpeningAnimation {
 
   updateTextParticles(phase, phaseElapsed) {
     this.textParticles.forEach((particle) => {
-      if (phase === "transition" || phase === "build_particle_strawberry_cake" || phase === "cake_zoom_in") {
+      if (phase === "transition" || phase === "build_particle_strawberry_cake" || phase === "cake_zoom_in" || phase === "wish_hold") {
         particle.vx *= 0.98;
         particle.vy += 0.01;
         particle.alpha *= 0.966;
@@ -617,7 +680,7 @@ class BirthdayOpeningAnimation {
       }
     });
 
-    if (phase === "transition" || phase === "build_particle_strawberry_cake" || phase === "cake_zoom_in") {
+    if (phase === "transition" || phase === "build_particle_strawberry_cake" || phase === "cake_zoom_in" || phase === "wish_hold") {
       this.textParticles = this.textParticles.filter((particle) => particle.alpha > 0.04);
     }
   }
@@ -669,6 +732,29 @@ class BirthdayOpeningAnimation {
       openingCopy.classList.add("is-visible");
       this.copyShown = true;
     }
+  }
+
+  updateWishParticles(phase) {
+    if (phase !== "wish_hold") {
+      return;
+    }
+
+    if (!this.wishShown) {
+      this.wishParticles = this.wishTargets.map((target) => this.createWishParticle(target));
+      this.wishShown = true;
+    }
+
+    this.wishParticles.forEach((particle) => {
+      const dx = particle.tx - particle.x;
+      const dy = particle.ty - particle.y;
+      particle.vx += dx * 0.018;
+      particle.vy += dy * 0.018;
+      particle.vx *= 0.82;
+      particle.vy *= 0.82;
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      particle.alpha = Math.min(1, particle.alpha + 0.045);
+    });
   }
 
   drawBackground() {
@@ -735,8 +821,20 @@ class BirthdayOpeningAnimation {
     this.ctx.shadowBlur = 0;
   }
 
+  drawWishParticles() {
+    this.wishParticles.forEach((particle) => {
+      this.ctx.beginPath();
+      this.ctx.fillStyle = this.withAlpha(particle.color, particle.alpha);
+      this.ctx.shadowColor = this.withAlpha(particle.color, Math.min(1, particle.alpha + 0.1));
+      this.ctx.shadowBlur = 20;
+      this.ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+      this.ctx.fill();
+    });
+    this.ctx.shadowBlur = 0;
+  }
+
   drawCakeParticles(phase, elapsed) {
-    if (phase !== "build_particle_strawberry_cake" && phase !== "cake_zoom_in") {
+    if (phase !== "build_particle_strawberry_cake" && phase !== "cake_zoom_in" && phase !== "wish_hold") {
       return;
     }
 
@@ -747,7 +845,10 @@ class BirthdayOpeningAnimation {
       this.timeline.transition +
       this.timeline.buildCake;
     const zoomElapsed = Math.max(0, elapsed - buildEnd);
-    const scale = phase === "cake_zoom_in" ? 1 + Math.min(0.22, zoomElapsed / this.timeline.cakeZoomIn * 0.22) : 1;
+    const scale =
+      phase === "cake_zoom_in" || phase === "wish_hold"
+        ? 1 + Math.min(0.22, zoomElapsed / this.timeline.cakeZoomIn * 0.22)
+        : 1;
     const centerX = this.width / 2;
     const centerY = this.height * 0.64;
 
@@ -770,7 +871,7 @@ class BirthdayOpeningAnimation {
 
     this.ctx.shadowBlur = 0;
 
-    if (phase === "cake_zoom_in") {
+    if (phase === "cake_zoom_in" || phase === "wish_hold") {
       const glow = this.ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, this.width * 0.18);
       glow.addColorStop(0, "rgba(255, 214, 245, 0.18)");
       glow.addColorStop(0.4, "rgba(171, 214, 255, 0.12)");
@@ -797,11 +898,18 @@ class BirthdayOpeningAnimation {
     this.updateFireworks(elapsed);
     this.updateTextParticles(phase, phaseElapsed);
     this.updateCakeParticles(phase, elapsed);
+    this.updateWishParticles(phase);
 
     this.drawRockets();
     this.drawSparkBursts();
     this.drawTextParticles();
     this.drawCakeParticles(phase, elapsed);
+    this.drawWishParticles();
+
+    if (phase === "wish_hold" && phaseElapsed >= this.timeline.wishHold && !this.autoNavigated) {
+      this.autoNavigated = true;
+      document.querySelector("#ceremony")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
     this.lastTimestamp = timestamp;
     requestAnimationFrame(this.loop);
@@ -823,12 +931,22 @@ class BirthdayOpeningAnimation {
     if (phase === "build_particle_strawberry_cake") {
       return this.timeline.launchFireworks + this.timeline.formText + this.timeline.textHold + this.timeline.transition;
     }
+    if (phase === "cake_zoom_in") {
+      return (
+        this.timeline.launchFireworks +
+        this.timeline.formText +
+        this.timeline.textHold +
+        this.timeline.transition +
+        this.timeline.buildCake
+      );
+    }
     return (
       this.timeline.launchFireworks +
       this.timeline.formText +
       this.timeline.textHold +
       this.timeline.transition +
-      this.timeline.buildCake
+      this.timeline.buildCake +
+      this.timeline.cakeZoomIn
     );
   }
 }
